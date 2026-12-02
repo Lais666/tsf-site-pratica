@@ -14,6 +14,7 @@ Site-alvo das aulas de **Teste de Software** (SENAI · Desenvolvimento de Sistem
 | `lento/` e `muitolento/` | Performance e timeout (Aula 05) |
 | `sobrecarga/` | Estresse: fica lento e quebra com volume (Aula 05) |
 | `instavel/` | Recuperação: falhas e queda simulada (Aula 05) |
+| `inseguro/` e `seguro/` | Segurança: falhas propositais × corrigidas (Aula 06). **Teste só aqui, nunca em sites de terceiros.** |
 
 Em cada versão: `index.html` (login), `alunos.html` (cadastro e lista) e `componente-media.html` (calculadora isolada).
 

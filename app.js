@@ -2,10 +2,11 @@
    Cada pasta (v1, v2, v3, bugado, antigo, novo) define window.CFG antes de carregar este arquivo.
    Os bugs são PROPOSITAIS e servem para as práticas no DEV CODE. */
 (function () {
-  const CFG = Object.assign({ versao: "v1", media: "certa", regra: "certa", valida: true, formato: "1casa", senhaVisivel: false, atrasoSalvar: 0, atrasoCalc: 0, atrasoPagina: 0, sobrecarga: false, instavel: false }, window.CFG || {});
+  const CFG = Object.assign({ versao: "v1", media: "certa", regra: "certa", valida: true, formato: "1casa", senhaVisivel: false, atrasoSalvar: 0, atrasoCalc: 0, atrasoPagina: 0, sobrecarga: false, instavel: false, xss: false, enumeracao: false, semAuth: false, bloqueio: false }, window.CFG || {});
   const USUARIO = "professor", SENHA = "nota10";
   const $ = s => document.querySelector(s);
   const chave = "nota10-alunos-" + CFG.versao;
+  const escapa = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   function calcularMedia(a, b, c) {
     if (CFG.media === "precedencia") return a + b + c / 3;          // bug: falta parênteses
@@ -61,19 +62,28 @@
       e.preventDefault();
       const u = $("#usuario").value.trim(), s = $("#senha").value;
       const msg = $("#msg-login");
+      if (CFG.bloqueio) {
+        const ate = +sessionStorage.getItem("nota10-bloqueio") || 0;
+        if (Date.now() < ate) { msg.textContent = "Muitas tentativas. Aguarde 30 segundos."; msg.className = "msg erro"; return; }
+      }
       if (u === USUARIO && s === SENHA) {
+        sessionStorage.removeItem("nota10-erros");
         localStorage.setItem("nota10-logado", "1");
         location.href = "alunos.html";
       } else {
-        msg.textContent = "Usuário ou senha inválidos.";
+        msg.textContent = CFG.enumeracao ? (u !== USUARIO ? "Usuário não encontrado." : "Senha incorreta.") : "Usuário ou senha inválidos.";
         msg.className = "msg erro";
+        if (CFG.bloqueio) {
+          const n = (+sessionStorage.getItem("nota10-erros") || 0) + 1; sessionStorage.setItem("nota10-erros", n);
+          if (n >= 3) { sessionStorage.setItem("nota10-bloqueio", Date.now() + 30000); sessionStorage.removeItem("nota10-erros"); msg.textContent = "Muitas tentativas. Aguarde 30 segundos."; }
+        }
       }
     });
   }
 
   /* ---------- página de alunos ---------- */
   if ($("#form-aluno")) {
-    if (!localStorage.getItem("nota10-logado")) { location.href = "index.html"; return; }
+    if (!CFG.semAuth && !localStorage.getItem("nota10-logado")) { location.href = "index.html"; return; }
     const lista = () => JSON.parse(localStorage.getItem(chave) || "[]");
     let tentativas = 0, foraDoAr = false;
     if (CFG.sobrecarga || CFG.instavel) {
@@ -95,7 +105,7 @@
     function desenhar() {
       const al = lista();
       $("#lista tbody").innerHTML = al.map((a, i) =>
-        `<tr class="aluno" data-testid="aluno-${i + 1}"><td>${a.nome}</td><td>${a.notas.join(" · ")}</td><td class="media">${a.media}</td><td class="situacao">${a.situacao}</td></tr>`).join("");
+        `<tr class="aluno" data-testid="aluno-${i + 1}"><td>${CFG.xss ? a.nome : escapa(a.nome)}</td><td>${a.notas.join(" · ")}</td><td class="media">${a.media}</td><td class="situacao">${a.situacao}</td></tr>`).join("");
       $("#total").textContent = al.length + (al.length === 1 ? " aluno" : " alunos");
       $("#vazio").hidden = al.length > 0;
     }
