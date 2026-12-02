@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Escola Nota10 — Componente da média</title><link rel="stylesheet" href="../app.css"></head>
+<body><header><span class="logo">Escola <b>Nota10</b></span><span class="ver" data-testid="versao">versão <span id="versao"></span></span></header>
+<main><div class="cartao" style="max-width:560px;margin:40px auto">
+<h1>Calculadora de média</h1><p class="sub">Componente isolado (sem login e sem banco)</p>
+<form id="form-media" novalidate><div class="notas" style="grid-template-columns:1fr 1fr 1fr">
+<div><label for="n1">Nota 1</label><input id="n1" name="n1" inputmode="decimal"></div>
+<div><label for="n2">Nota 2</label><input id="n2" name="n2" inputmode="decimal"></div>
+<div><label for="n3">Nota 3</label><input id="n3" name="n3" inputmode="decimal"></div></div>
+<button id="calcular" type="submit" data-testid="calcular">Calcular</button></form>
+<div id="resultado" data-testid="resultado"></div><div id="situacao" class="sit" data-testid="situacao"></div></div></main>
+<script>window.CFG = {"versao": "instavel", "instavel": true};</script>
+<script src="../app.js"></script></body></html>
