@@ -1,0 +1,23 @@
+:root{--vermelho:#C8102E;--teal:#0A8A94;--tinta:#1d1d1b;--cinza:#6b6b66;--linha:#dcdcd4;--fundo:#f4f4ef}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,"Segoe UI",sans-serif;color:var(--tinta);background:var(--fundo)}
+header{display:flex;align-items:center;gap:14px;padding:14px 28px;background:#fff;border-bottom:3px solid var(--vermelho)}
+header .logo{font-weight:800;font-size:22px;letter-spacing:-.02em}header .logo b{color:var(--vermelho)}
+header .ver{margin-left:auto;font:600 12px/1 ui-monospace,monospace;background:var(--tinta);color:#fff;padding:6px 10px;border-radius:20px}
+main{max-width:980px;margin:32px auto;padding:0 20px}
+.cartao{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:26px;box-shadow:0 6px 20px rgba(0,0,0,.05);margin-bottom:22px}
+h1{margin:0 0 6px;font-size:28px}h2{margin:0 0 14px;font-size:20px}p.sub{margin:0 0 20px;color:var(--cinza)}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input{width:100%;padding:11px 12px;border:1px solid var(--linha);border-radius:8px;font:inherit}
+input:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.notas{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}
+button{margin-top:16px;padding:11px 20px;border:0;border-radius:8px;background:var(--vermelho);color:#fff;font:700 16px/1 inherit;cursor:pointer}
+button.sec{background:#fff;color:var(--tinta);border:1px solid var(--linha)}
+.msg{min-height:24px;margin-top:12px;font-weight:600}.msg.erro{color:var(--vermelho)}.msg.ok{color:#1f7a4a}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linha)}th{font-size:13px;text-transform:uppercase;color:var(--cinza)}
+.topo{display:flex;align-items:center;gap:12px}.topo .acoes{margin-left:auto;display:flex;gap:8px}.topo button{margin:0}
+#resultado{font-size:28px;font-weight:800;margin-top:18px}#resultado.erro{font-size:18px;color:var(--vermelho)}
+.sit{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:20px;font-weight:700;background:#eee}
+.sit.aprovado{background:#e3f4ea;color:#1f7a4a}.sit.reprovado{background:#fde8ea;color:var(--vermelho)}.sit.recuperacao{background:#fff1d6;color:#9a5b00}
+.versoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.versoes a{display:block;text-decoration:none;color:inherit}.versoes .cartao{margin:0;height:100%}.versoes .cartao:hover{border-color:var(--vermelho)}
+code{background:#eee;padding:2px 6px;border-radius:4px}

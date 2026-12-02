@@ -1,0 +1,19 @@
+# Escola Nota10 — site de prática de Teste de Software
+
+Site-alvo das aulas de **Teste de Software** (SENAI · Desenvolvimento de Sistemas). Os alunos testam este site com o projeto de **Teste de Software do DEV CODE** (estilo Selenium IDE).
+
+**Os bugs são propositais.** Cada pasta é uma versão do mesmo sistema:
+
+| Pasta | Uso |
+|---|---|
+| `v1/` | Versão estável: linha de base |
+| `v2/` | Nova regra de recuperação (Aula 04 · regressão) |
+| `v3/` | Regra de recuperação corrigida (Aula 04) |
+| `bugado/` | Exploração da Aula 01: encontre os bugs |
+| `antigo/` e `novo/` | Teste paralelo de sistemas (Aula 04) |
+
+Em cada versão: `index.html` (login), `alunos.html` (cadastro e lista) e `componente-media.html` (calculadora isolada).
+
+**Login de teste:** usuário `professor` · senha `nota10`
+
+**Localizadores:** `id=usuario` `id=senha` `id=entrar` `id=msg-login` · `id=nome` `id=n1` `id=n2` `id=n3` `id=salvar` `id=msg` · `css=#lista .aluno` `id=total` · `id=calcular` `id=resultado` `id=situacao`
